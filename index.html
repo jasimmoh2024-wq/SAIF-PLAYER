@@ -44,7 +44,8 @@ async function loadCats(){
 function showCat(id,el){document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');let list=allChannels.filter(c=>c.category_id==id);let div=document.getElementById('chList');div.innerHTML='';if(!list.length)div.innerHTML='<p style="text-align:center">لا توجد قنوات</p>';list.forEach(c=>{let d=document.createElement('div');d.className='ch';d.innerHTML=`<img src="${c.stream_icon||''}" onerror="this.style.display='none'"><span>${c.name}</span>`;d.onclick=()=>playChannel(c,d);div.appendChild(d);});}
 function playChannel(ch,el){
  document.querySelectorAll('.ch').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');
- let url=ch.direct_source||`${SERVER}/live/${USER}/${PASS}/${ch.stream_id}.ts`;
+ let rawUrl=ch.direct_source||`${SERVER}/live/${USER}/${PASS}/${ch.stream_id}.ts`;
+let url=`https://corsproxy.io/?url=${encodeURIComponent(rawUrl)}`;
  if(window.AndroidPlayer&&window.AndroidPlayer.play){window.AndroidPlayer.play(url);return;}
  document.getElementById('playingName').innerText=ch.name;
  document.getElementById('playerBox').style.display='flex';
