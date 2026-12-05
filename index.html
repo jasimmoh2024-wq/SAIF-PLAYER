@@ -22,7 +22,7 @@
 <div class="top"><b>▶ SAIF PLAYER</b><div><span id="userLabel"></span> <button onclick="openSettings()">⚙️ اعدادات</button></div></div>
 <div class="main"><div class="cats" id="cats"></div><div class="chs" id="chList"><p style="text-align:center;color:#aaa;margin-top:50px">اختر تصنيف</p></div></div>
 <div class="player" id="playerBox"><div class="p-top"><b id="playingName"></b><button onclick="closePlayer()">✖ اغلاق</button></div><video id="video" controls autoplay playsinline></video></div>
-<div class="login" id="loginBox"><div class="box"><h2>SAIF PLAYER</h2><p style="color:#aaa">دخل كود الاشتراك فقط</p><input id="user" placeholder="الكود هنا" inputmode="numeric"><button onclick="login()">دخول</button><p id="loginErr" style="color:#f87171;display:none">الكود خطأ او منتهي</p></div></div>
+<div class="login" id="loginBox"><div class="box"><h2>SAIF PLAYER</h2><p style="color:#aaa">دخل كود الاشتراك فقط</p><input id="user" placeholder="دخل الكود" type="text" inputmode="text" autocapitalize="none" autocomplete="off" style="text-transform:none"><button onclick="login()">دخول</button><p id="loginErr" style="color:#f87171;display:none">الكود خطأ او منتهي</p></div></div>
 <div class="settings" id="settingsBox"><div class="box"><h2>⚙️ الاعدادات</h2><p id="accInfo"></p><button onclick="logout()" style="background:#dc2626">🚪 خروج</button><button onclick="closeSettings()" style="background:#374151">اغلاق</button></div></div>
 <script>
 const SERVER="https://jas-iq2.com";
