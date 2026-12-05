@@ -1,0 +1,11 @@
+{
+  "id": "com.saif.player",
+  "version": "1.0.0",
+  "vendor": "SAIF",
+  "type": "web",
+  "main": "index.html",
+  "title": "SAIF PLAYER",
+  "icon": "logo.png",
+  "largeIcon": "logo.png",
+  "disableBackHistoryAPI": true
+}
