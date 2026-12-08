@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SAIF PLAYER - LG</title>
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b0f14">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="icon" href="logo.png">
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <script src="https://static.webostv.com/webOSTVjs/webOSTVjs-1.2.0/webOSTV.js"></script>
 <style>
@@ -39,7 +46,6 @@ const SERVER="https://jas-iq2.com";
 let USER="",PASS="",allChannels=[],cats=[],hls=null;
 let currentList=[],currentIndex=0,isPlaying=false,listHidden=false,currentCh=null;
 let hideTimer=null;
-
 function openSettings(){document.getElementById('accInfo').innerText="الحساب: "+USER;document.getElementById('settingsBox').style.display='flex';}
 function closeSettings(){document.getElementById('settingsBox').style.display='none';}
 function logout(){localStorage.removeItem('jas_code');location.reload();}
@@ -64,7 +70,6 @@ function playChannel(ch,el){
  currentCh=ch;
  let idx=currentList.findIndex(x=>x.stream_id==ch.stream_id);if(idx>=0)currentIndex=idx;
  let url=ch.direct_source||`${SERVER}/live/${USER}/${PASS}/${ch.stream_id}.m3u8`;
- // LG يفضل m3u8 مو ts
  if(url.endsWith('.ts')) url=url.replace('.ts','.m3u8');
  isPlaying=true;hideList();showPlayingName(ch.name);
  document.getElementById('loading').style.display='flex';
@@ -73,7 +78,6 @@ function playChannel(ch,el){
  let video=document.getElementById('video');
  if(hls){hls.destroy();hls=null;}
  video.pause();
- // 1- جرب Native مال LG اولاً - اسرع وافضل
  if(video.canPlayType('application/vnd.apple.mpegurl')){
    video.src=url;
    video.play().then(()=>{document.getElementById('loading').style.display='none';}).catch(()=>{});
@@ -87,20 +91,13 @@ function playChannel(ch,el){
 }
 function playNext(dir){if(!currentList.length)return;currentIndex=(currentIndex+dir+currentList.length)%currentList.length;let ch=currentList[currentIndex];playChannel(ch,null);}
 function changeVolume(dir){
- let v=document.getElementById('video');
- // LG يتحكم بالصوت من النظام، هنا بس نعرض الاسم
  showPlayingName((currentCh?currentCh.name+'  ':'') + (dir>0?'🔊 +' : '🔉 -'));
- // حاول عن طريق webOS
- try{ if(window.webOS && window.webOS.service){} }catch(e){}
 }
 function closePlayer(){let v=document.getElementById('video');v.pause();v.removeAttribute('src');v.load();if(hls){hls.destroy();hls=null;}document.getElementById('playerBox').style.display='none';document.getElementById('loading').style.display='none';isPlaying=false;listHidden=false;showList();}
-
-// ريموت LG
 document.addEventListener('keydown',function(e){
  const k=e.keyCode||e.which;
  if(document.getElementById('loginBox').style.display!=='none'){if(k===13)login();return;}
  if(document.getElementById('settingsBox').style.display==='flex'){if(k===461||k===27||k===8)closeSettings();return;}
- // OK - 13
  if(k===13){
   e.preventDefault();
   if(isPlaying && listHidden){showList();return;}
@@ -108,34 +105,24 @@ document.addEventListener('keydown',function(e){
   if(currentList[currentIndex])playChannel(currentList[currentIndex],null);
   return;
  }
- // فوق - 38
  if(k===38){e.preventDefault();if(isPlaying && listHidden){playNext(-1);return;}if(currentList.length){currentIndex=(currentIndex-1+currentList.length)%currentList.length;updateFocus();}return;}
- // جوة - 40
  if(k===40){e.preventDefault();if(isPlaying && listHidden){playNext(1);return;}if(currentList.length){currentIndex=(currentIndex+1)%currentList.length;updateFocus();}return;}
- // يمين - 39 صوت +
  if(k===39){e.preventDefault();if(isPlaying)changeVolume(1);return;}
- // يسار - 37 صوت -
  if(k===37){e.preventDefault();if(isPlaying)changeVolume(-1);return;}
- // CH+ 33 / CH- 34 - LG
  if(k===33){e.preventDefault();if(isPlaying)playNext(1);return;}
  if(k===34){e.preventDefault();if(isPlaying)playNext(-1);return;}
- // رجوع LG 461 + Backspace + Esc
  if(k===461||k===8||k===27||k===10009){
   e.preventDefault();
   if(isPlaying && !listHidden){hideList();return;}
   if(isPlaying && listHidden){closePlayer();return;}
   return;
  }
- // Play/Pause 415 / 19
  if(k===415||k===19){let v=document.getElementById('video');if(isPlaying){if(v.paused)v.play();else v.pause();}return;}
 });
-
 window.onload=()=>{
  let s=localStorage.getItem('jas_code');
  if(s){document.getElementById('user').value=s;start();}
  document.getElementById('user').addEventListener('keydown',e=>{if(e.key==='Enter')login();});
- // منع الخروج من التطبيق بضغطة رجوع وحدة على LG
- if(window.webOS){try{webOS.service.request("luna://com.webos.service.tvpower",{method:"powerOff",parameters:{}})}catch(e){}}
 };
 </script>
 </body>
