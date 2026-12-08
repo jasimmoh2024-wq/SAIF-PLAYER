@@ -1,32 +1,45 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SAIF PLAYER</title>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAIF PLAYER - LG</title>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
-<script src="https://cdn.jsdelivr.net/npm/mpegts.js@latest"></script>
+<script src="https://static.webostv.com/webOSTVjs/webOSTVjs-1.2.0/webOSTV.js"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0b0f14;color:#fff;font-family:sans-serif;overflow:hidden}
-.top{height:60px;background:#111826;display:flex;align-items:center;justify-content:space-between;padding:0 15px;position:fixed;top:0;left:0;right:0;z-index:10}
-.top b{font-size:20px}.top button{background:#1f2937;color:#fff;border:1px solid #333;padding:8px 14px;border-radius:10px;font-size:18px;cursor:pointer}
-.main{display:flex;margin-top:60px;height:calc(100vh - 60px)}
-.cats{width:220px;background:#111826;overflow-y:auto;padding:10px}
-.chs{flex:1;overflow-y:auto;padding:10px}
-.cat,.ch{padding:12px;border-radius:10px;margin-bottom:8px;background:#1f2937;cursor:pointer}
-.cat.active{background:#2563eb}.ch{display:flex;gap:10px;align-items:center}.ch img{width:50px;height:50px;border-radius:8px;object-fit:cover;background:#000}.ch.active{background:#2563eb}
+.top{height:70px;background:#111826;display:flex;align-items:center;justify-content:space-between;padding:0 25px;position:fixed;top:0;left:0;right:0;z-index:10}
+.top b{font-size:26px}.top button{background:#1f2937;color:#fff;border:1px solid #333;padding:12px 20px;border-radius:12px;font-size:20px;cursor:pointer}
+.main{display:flex;margin-top:70px;height:calc(100vh - 70px)}
+.cats{width:280px;background:#111826;overflow-y:auto;padding:12px}
+.chs{flex:1;overflow-y:auto;padding:15px}
+.cat,.ch{padding:16px;border-radius:12px;margin-bottom:10px;background:#1f2937;cursor:pointer;font-size:22px}
+.cat.active{background:#2563eb}.ch{display:flex;gap:15px;align-items:center;font-size:22px}.ch img{width:64px;height:64px;border-radius:10px;object-fit:cover;background:#000}.ch.active{background:#2563eb}
+.ch.focused,.cat.focused{outline:4px solid #fff;background:#374151}
 .login{position:fixed;inset:0;background:#0b0f14;display:flex;align-items:center;justify-content:center;z-index:100}
-.box{background:#111826;padding:25px;border-radius:15px;width:90%;max-width:400px;text-align:center}.box input{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:1px solid #333;background:#000;color:#fff;font-size:16px;text-align:center}.box button{width:100%;padding:14px;background:#2563eb;border:0;color:#fff;border-radius:10px;font-size:18px;margin-top:10px}
-.settings{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:200}
+.box{background:#111826;padding:30px;border-radius:15px;width:90%;max-width:500px;text-align:center}.box input{width:100%;padding:18px;margin:10px 0;border-radius:12px;border:1px solid #333;background:#000;color:#fff;font-size:22px;text-align:center}.box button{width:100%;padding:18px;background:#2563eb;border:0;color:#fff;border-radius:12px;font-size:22px;margin-top:10px}
+.settings{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:200}
 .player{position:fixed;inset:0;background:#000;display:none;z-index:300;flex-direction:column}
 .player video{width:100%;height:100%;background:#000}
-.player .p-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:12px;background:linear-gradient(to bottom,rgba(0,0,0,.8),transparent);z-index:5}
-.player .p-top button{background:#dc2626;color:#fff;border:0;padding:10px 18px;border-radius:10px}
-</style></head><body>
-<div class="top"><b style="display:flex;align-items:center;gap:8px"><img src="logo.png" style="width:38px;height:38px;border-radius:10px;object-fit:cover" onerror="this.style.display='none'"> SAIF <span style="color:#2563eb">PLAYER</span></b><div><span id="userLabel"></span> <button onclick="openSettings()">⚙️ اعدادات</button></div></div>
-<div class="main"><div class="cats" id="cats"></div><div class="chs" id="chList"><p style="text-align:center;color:#aaa;margin-top:50px">اختر تصنيف</p></div></div>
-<div class="player" id="playerBox"><div class="p-top"><b id="playingName"></b><button onclick="closePlayer()">✖ اغلاق</button></div><video id="video" controls autoplay playsinline></video></div>
-<div class="login" id="loginBox"><div class="box"><img src="logo.png" style="width:120px;border-radius:15px;margin-bottom:10px" onerror="this.style.display='none'"><h2>SAIF PLAYER</h2><p style="color:#aaa">دخل كود الاشتراك</p><input id="user" placeholder="دخل الكود" type="text" inputmode="text" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false"><button onclick="login()">دخول</button><p id="loginErr" style="color:#f87171;display:none">الكود خطأ او منتهي</p></div></div>
-<div class="settings" id="settingsBox"><div class="box"><h2>⚙️ الاعدادات</h2><p id="accInfo"></p><button onclick="logout()" style="background:#dc2626">🚪 خروج</button><button onclick="closeSettings()" style="background:#374151">اغلاق</button></div></div>
+.player .p-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:center;padding:15px;background:linear-gradient(to bottom,rgba(0,0,0,.8),transparent);z-index:5;font-size:24px}
+#tvPlaying{position:fixed;top:30px;left:0;right:0;text-align:center;z-index:400;display:none;font-size:30px;font-weight:bold;text-shadow:0 2px 10px #000;pointer-events:none}
+#loading{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:350;font-size:28px}
+</style>
+</head>
+<body>
+<div class="top"><b>▶ SAIF PLAYER - LG</b><div><span id="userLabel" style="font-size:20px"></span> <button onclick="openSettings()">⚙️ اعدادات</button></div></div>
+<div class="main"><div class="cats" id="cats"></div><div class="chs" id="chList"><p style="text-align:center;color:#aaa;margin-top:50px;font-size:22px">اختر تصنيف</p></div></div>
+<div id="tvPlaying"></div>
+<div id="loading">⏳ جاري التحميل...</div>
+<div class="player" id="playerBox"><div class="p-top"><b id="playingName"></b></div><video id="video" controls autoplay playsinline></video></div>
+<div class="login" id="loginBox"><div class="box"><h2 style="font-size:32px">SAIF PLAYER</h2><p style="color:#aaa;font-size:20px">دخل كود الاشتراك فقط</p><input id="user" placeholder="الكود هنا" type="text" autocomplete="off"><button onclick="login()">دخول</button><p id="loginErr" style="color:#f87171;display:none">الكود خطأ او منتهي</p><p style="color:#666;font-size:16px;margin-top:15px">نسخة LG webOS</p></div></div>
+<div class="settings" id="settingsBox"><div class="box"><h2>⚙️ الاعدادات</h2><p id="accInfo" style="font-size:20px"></p><button onclick="logout()" style="background:#dc2626">🚪 خروج</button><button onclick="closeSettings()" style="background:#374151">اغلاق</button></div></div>
 <script>
 const SERVER="https://jas-iq2.com";
 let USER="",PASS="",allChannels=[],cats=[],hls=null;
+let currentList=[],currentIndex=0,isPlaying=false,listHidden=false,currentCh=null;
+let hideTimer=null;
+
 function openSettings(){document.getElementById('accInfo').innerText="الحساب: "+USER;document.getElementById('settingsBox').style.display='flex';}
 function closeSettings(){document.getElementById('settingsBox').style.display='none';}
 function logout(){localStorage.removeItem('jas_code');location.reload();}
@@ -41,30 +54,89 @@ async function loadCats(){
   if(cats.length>0)showCat(cats[0].category_id,div.firstChild);
  }catch(e){alert('خطأ بالسيرفر: '+e);}
 }
-function showCat(id,el){document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');let list=allChannels.filter(c=>c.category_id==id);let div=document.getElementById('chList');div.innerHTML='';if(!list.length)div.innerHTML='<p style="text-align:center">لا توجد قنوات</p>';list.forEach(c=>{let d=document.createElement('div');d.className='ch';d.innerHTML=`<img src="${c.stream_icon||''}" onerror="this.style.display='none'"><span>${c.name}</span>`;d.onclick=()=>playChannel(c,d);div.appendChild(d);});}
+function showCat(id,el){document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');let list=allChannels.filter(c=>c.category_id==id);currentList=list;currentIndex=0;let div=document.getElementById('chList');div.innerHTML='';if(!list.length)div.innerHTML='<p style="text-align:center">لا توجد قنوات</p>';list.forEach((c,i)=>{let d=document.createElement('div');d.className='ch';d.innerHTML=`<img src="${c.stream_icon||''}" onerror="this.style.display='none'"><span>${c.name}</span>`;d.onclick=()=>playChannel(c,d);div.appendChild(d);});updateFocus();}
+function updateFocus(){document.querySelectorAll('.ch').forEach((x,i)=>{x.classList.toggle('focused',i===currentIndex);if(i===currentIndex)x.scrollIntoView({block:'nearest'});});}
+function showPlayingName(name){let o=document.getElementById('tvPlaying');o.innerText=name;o.style.display='block';clearTimeout(hideTimer);hideTimer=setTimeout(()=>{o.style.display='none';},3000);}
+function hideList(){listHidden=true;document.querySelector('.main').style.display='none';document.querySelector('.top').style.display='none';}
+function showList(){listHidden=false;document.querySelector('.main').style.display='flex';document.querySelector('.top').style.display='flex';if(document.getElementById('playerBox').style.display==='flex'){document.getElementById('playerBox').style.display='none';}updateFocus();}
 function playChannel(ch,el){
  document.querySelectorAll('.ch').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');
- let rawUrl=ch.direct_source||`${SERVER}/live/${USER}/${PASS}/${ch.stream_id}.ts`;
-let url=`https://corsproxy.io/?url=${encodeURIComponent(rawUrl)}`;
- if(window.AndroidPlayer&&window.AndroidPlayer.play){window.AndroidPlayer.play(url);return;}
+ currentCh=ch;
+ let idx=currentList.findIndex(x=>x.stream_id==ch.stream_id);if(idx>=0)currentIndex=idx;
+ let url=ch.direct_source||`${SERVER}/live/${USER}/${PASS}/${ch.stream_id}.m3u8`;
+ // LG يفضل m3u8 مو ts
+ if(url.endsWith('.ts')) url=url.replace('.ts','.m3u8');
+ isPlaying=true;hideList();showPlayingName(ch.name);
+ document.getElementById('loading').style.display='flex';
  document.getElementById('playingName').innerText=ch.name;
  document.getElementById('playerBox').style.display='flex';
  let video=document.getElementById('video');
  if(hls){hls.destroy();hls=null;}
- if(window.mpegtsPlayer){try{window.mpegtsPlayer.destroy();}catch(e){} window.mpegtsPlayer=null;}
- if(url.includes('.m3u8')){
-   if(Hls.isSupported()){hls=new Hls();hls.loadSource(url);hls.attachMedia(video);hls.on(Hls.Events.MANIFEST_PARSED,()=>video.play());}
-   else{video.src=url;video.play();}
- } else if(url.includes('.ts')){
-   if(window.mpegts && mpegts.getFeatureList().mseLivePlayback){
-     let player=mpegts.createPlayer({type:'mpegts',isLive:true,url:url});
-     window.mpegtsPlayer=player;
-     player.attachMediaElement(video);
-     player.load();
-     player.play();
-   } else { video.src=url; video.play(); }
+ video.pause();
+ // 1- جرب Native مال LG اولاً - اسرع وافضل
+ if(video.canPlayType('application/vnd.apple.mpegurl')){
+   video.src=url;
+   video.play().then(()=>{document.getElementById('loading').style.display='none';}).catch(()=>{});
+ } else if(Hls.isSupported()){
+   hls=new Hls({maxBufferLength:30,maxMaxBufferLength:60});
+   hls.loadSource(url);hls.attachMedia(video);
+   hls.on(Hls.Events.MANIFEST_PARSED,()=>{video.play();document.getElementById('loading').style.display='none';});
+   hls.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal){document.getElementById('loading').style.display='none';}});
  } else { video.src=url; video.play(); }
+ video.onerror=()=>{document.getElementById('loading').style.display='none';};
 }
-function closePlayer(){let v=document.getElementById('video');v.pause();if(window.mpegtsPlayer){try{window.mpegtsPlayer.destroy();}catch(e){} window.mpegtsPlayer=null;} v.removeAttribute('src');v.load();if(hls){hls.destroy();hls=null;}document.getElementById('playerBox').style.display='none';}
-window.onload=()=>{let s=localStorage.getItem('jas_code');if(s){document.getElementById('user').value=s;start();}document.getElementById('user').addEventListener('keydown',e=>{if(e.key==='Enter')login();});};
-</script></body></html>
+function playNext(dir){if(!currentList.length)return;currentIndex=(currentIndex+dir+currentList.length)%currentList.length;let ch=currentList[currentIndex];playChannel(ch,null);}
+function changeVolume(dir){
+ let v=document.getElementById('video');
+ // LG يتحكم بالصوت من النظام، هنا بس نعرض الاسم
+ showPlayingName((currentCh?currentCh.name+'  ':'') + (dir>0?'🔊 +' : '🔉 -'));
+ // حاول عن طريق webOS
+ try{ if(window.webOS && window.webOS.service){} }catch(e){}
+}
+function closePlayer(){let v=document.getElementById('video');v.pause();v.removeAttribute('src');v.load();if(hls){hls.destroy();hls=null;}document.getElementById('playerBox').style.display='none';document.getElementById('loading').style.display='none';isPlaying=false;listHidden=false;showList();}
+
+// ريموت LG
+document.addEventListener('keydown',function(e){
+ const k=e.keyCode||e.which;
+ if(document.getElementById('loginBox').style.display!=='none'){if(k===13)login();return;}
+ if(document.getElementById('settingsBox').style.display==='flex'){if(k===461||k===27||k===8)closeSettings();return;}
+ // OK - 13
+ if(k===13){
+  e.preventDefault();
+  if(isPlaying && listHidden){showList();return;}
+  if(isPlaying && !listHidden){if(currentList[currentIndex])playChannel(currentList[currentIndex],null);return;}
+  if(currentList[currentIndex])playChannel(currentList[currentIndex],null);
+  return;
+ }
+ // فوق - 38
+ if(k===38){e.preventDefault();if(isPlaying && listHidden){playNext(-1);return;}if(currentList.length){currentIndex=(currentIndex-1+currentList.length)%currentList.length;updateFocus();}return;}
+ // جوة - 40
+ if(k===40){e.preventDefault();if(isPlaying && listHidden){playNext(1);return;}if(currentList.length){currentIndex=(currentIndex+1)%currentList.length;updateFocus();}return;}
+ // يمين - 39 صوت +
+ if(k===39){e.preventDefault();if(isPlaying)changeVolume(1);return;}
+ // يسار - 37 صوت -
+ if(k===37){e.preventDefault();if(isPlaying)changeVolume(-1);return;}
+ // CH+ 33 / CH- 34 - LG
+ if(k===33){e.preventDefault();if(isPlaying)playNext(1);return;}
+ if(k===34){e.preventDefault();if(isPlaying)playNext(-1);return;}
+ // رجوع LG 461 + Backspace + Esc
+ if(k===461||k===8||k===27||k===10009){
+  e.preventDefault();
+  if(isPlaying && !listHidden){hideList();return;}
+  if(isPlaying && listHidden){closePlayer();return;}
+  return;
+ }
+ // Play/Pause 415 / 19
+ if(k===415||k===19){let v=document.getElementById('video');if(isPlaying){if(v.paused)v.play();else v.pause();}return;}
+});
+
+window.onload=()=>{
+ let s=localStorage.getItem('jas_code');
+ if(s){document.getElementById('user').value=s;start();}
+ document.getElementById('user').addEventListener('keydown',e=>{if(e.key==='Enter')login();});
+ // منع الخروج من التطبيق بضغطة رجوع وحدة على LG
+ if(window.webOS){try{webOS.service.request("luna://com.webos.service.tvpower",{method:"powerOff",parameters:{}})}catch(e){}}
+};
+</script>
+</body>
+</html>
